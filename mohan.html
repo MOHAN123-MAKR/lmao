@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Love You Babita ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#000;
+    overflow:hidden;
+    width:100vw;
+    height:100vh;
+    font-family:Arial, sans-serif;
+}
+
+/* Moving words around heart */
+.word{
+    position:absolute;
+    color:#ff69b4;
+    font-size:16px;
+    font-weight:bold;
+    white-space:nowrap;
+    text-shadow:
+        0 0 5px #ff69b4,
+        0 0 10px #ff69b4,
+        0 0 20px #ff1493;
+    transform:translate(-50%,-50%);
+    pointer-events:none;
+}
+
+/* Center message */
+.center{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    color:#fff;
+    z-index:1000;
+    animation:pulse 2.5s ease-in-out infinite;
+}
+
+.center h1{
+    color:#ff69b4;
+    font-size:48px;
+    text-shadow:
+        0 0 10px #ff69b4,
+        0 0 20px #ff1493,
+        0 0 40px #ff1493;
+}
+
+.center .heart{
+    font-size:60px;
+    margin-top:10px;
+}
+
+@keyframes pulse{
+    0%,100%{
+        transform:translate(-50%,-50%) scale(1);
+    }
+    50%{
+        transform:translate(-50%,-50%) scale(1.08);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="center">
+    <h1>I Love You Babita</h1>
+    <div class="heart">❤️</div>
+</div>
+
+<script>
+const COUNT = 120;
+const words = [];
+
+for(let i = 0; i < COUNT; i++){
+
+    const el = document.createElement("div");
+    el.className = "word";
+    el.innerText = "I LOVE YOU";
+    document.body.appendChild(el);
+
+    words.push({
+        el: el,
+        offset: (Math.PI * 2 * i) / COUNT
+    });
+}
+
+function animate(){
+
+    // Slow smooth movement
+    const time = performance.now() * 0.00008;
+
+    words.forEach(item => {
+
+        const t = time + item.offset;
+
+        const x =
+            16 * Math.pow(Math.sin(t), 3);
+
+        const y =
+            13 * Math.cos(t)
+            - 5 * Math.cos(2 * t)
+            - 2 * Math.cos(3 * t)
+            - Math.cos(4 * t);
+
+        const scale = 28;
+
+        item.el.style.left =
+            (window.innerWidth / 2 + x * scale) + "px";
+
+        item.el.style.top =
+            (window.innerHeight / 2 - y * scale) + "px";
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
